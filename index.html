@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detroit Area Design &amp; Architecture Firms - Interactive Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Detroit Area Design &amp; Architecture Directory</h1>
+            <div class="header-actions">
+                <button class="btn btn--primary" id="addLocationBtn">+ Add Location</button>
+                <button class="btn btn--secondary" id="addZoneBtn">+ Add Zone</button>
+                <button class="btn btn--secondary" id="recalibrateBtn">Recalibrate Zones</button>
+                <button class="btn btn--outline" id="sortBtn">Sort Locations</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Map Section -->
+            <div class="map-section">
+                <div id="map"></div>
+            </div>
+
+            <!-- Zone Legend -->
+            <div class="zone-legend">
+                <h3>Zones</h3>
+                <div id="zoneLegend"></div>
+            </div>
+        </div>
+
+        <!-- Locations List -->
+        <div class="locations-section">
+            <div class="locations-header">
+                <h2>All Locations (<span id="locationCount">0</span>)</h2>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search locations..." />
+            </div>
+            <div id="locationsList" class="locations-list"></div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Location Modal -->
+    <div id="locationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Location</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="businessName">Business Name</label>
+                    <input type="text" id="businessName" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="address">Address</label>
+                    <input type="text" id="address" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="latitude">Latitude</label>
+                    <input type="number" step="any" id="latitude" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="longitude">Longitude</label>
+                    <input type="number" step="any" id="longitude" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="zoneSelect">Zone</label>
+                    <select id="zoneSelect" class="form-control">
+                        <option value="auto">Auto-assign</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" id="cancelModal">Cancel</button>
+                <button class="btn btn--primary" id="saveLocation">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zone Management Modal -->
+    <div id="zoneModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="zoneModalTitle">Manage Zones</h3>
+                <button class="modal-close" id="closeZoneModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="zonesList"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--primary" id="closeZoneManagement">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Dialog -->
+    <div id="confirmDialog" class="modal">
+        <div class="modal-content modal-content--small">
+            <div class="modal-header">
+                <h3 id="confirmTitle">Confirm Action</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" id="cancelConfirm">Cancel</button>
+                <button class="btn btn--primary" id="confirmAction">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
